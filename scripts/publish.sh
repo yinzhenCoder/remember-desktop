@@ -18,7 +18,8 @@ else
   gh api "repos/$repository/pages" --method POST -f build_type=workflow --silent
 fi
 description="$(node -p 'require("./package.json").description')"
-gh repo edit "$repository" --enable-wiki --description "$description" --homepage 'https://yinzhenCoder.github.io/remember-desktop/'
+homepage="$(node -p 'require("./package.json").homepage')"
+gh repo edit "$repository" --enable-wiki --description "$description" --homepage "$homepage"
 
 wiki_url="https://github.com/$repository.wiki.git"
 if git_auth ls-remote "$wiki_url" >/dev/null 2>&1; then
@@ -42,4 +43,4 @@ else
 fi
 
 gh workflow run docs.yml --ref main --repo "$repository"
-printf '\nRepository: https://github.com/%s\nDocumentation: https://yinzhenCoder.github.io/remember-desktop/\n' "$repository"
+printf '\nRepository: https://github.com/%s\nDocumentation: %s\nGitHub Pages backup: https://yinzhenCoder.github.io/remember-desktop/\n' "$repository" "$homepage"
