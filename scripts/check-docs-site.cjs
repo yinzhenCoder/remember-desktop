@@ -66,7 +66,7 @@ async function serveBuild(context) {
     await page.locator(".entry-screen").waitFor({ state: "hidden" });
     assert(
       (await page.locator(".site-button").getAttribute("href")).endsWith(
-        "/releases/latest/download/BarrageReminder-Windows-x64.zip",
+        "/remember-desktop/latest/BarrageReminder-Windows-x64.zip",
       ),
     );
     await page.locator(".site-link").click();

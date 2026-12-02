@@ -24,6 +24,7 @@ export default defineConfig({
       { text: "使用", link: "/guide/getting-started" },
       { text: "开发", link: "/development/architecture" },
       { text: "路线图", link: "/roadmap" },
+      { text: "留言", link: "/guestbook" },
     ],
     sidebar: [
       {

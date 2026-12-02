@@ -1,6 +1,7 @@
 <script setup>
 import { withBase } from "vitepress";
 import BarrageScene from "./BarrageScene.vue";
+import { downloadOrigin } from "./services";
 function replay() {
   window.dispatchEvent(new Event("barrage-replay-intro"));
 }
@@ -18,7 +19,7 @@ function replay() {
         <div class="hero-actions">
           <a
             class="site-button"
-            href="https://github.com/yinzhenCoder/remember-desktop/releases/latest/download/BarrageReminder-Windows-x64.zip"
+            :href="`${downloadOrigin}/remember-desktop/latest/BarrageReminder-Windows-x64.zip`"
             >下载 Windows 版 <span>↓</span></a
           >
           <a class="site-link" :href="withBase('/guide/getting-started')"

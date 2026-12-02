@@ -1,0 +1,110 @@
+[
+  {
+    "name": "弹幕提醒",
+    "domain": "yinzhencoder.github.io",
+    "collector": "stats.msfpswlai.cn",
+    "enabled": true
+  },
+  {
+    "name": "主站",
+    "domain": "www.msfpswlai.cn",
+    "collector": "www.stats.msfpswlai.cn",
+    "enabled": true
+  },
+  {
+    "name": "AI Sidechat 文档",
+    "domain": "docs.aisidechat.msfpswlai.cn",
+    "collector": "sidechat.stats.msfpswlai.cn",
+    "enabled": true
+  },
+  {
+    "name": "Liftday",
+    "domain": "liftday.msfpswlai.cn",
+    "collector": "liftday.stats.msfpswlai.cn",
+    "enabled": true
+  },
+  {
+    "name": "Minimax Studio",
+    "domain": "minimax.studio.msfpswlai.cn",
+    "collector": "minimax.stats.msfpswlai.cn",
+    "enabled": true
+  },
+  {
+    "name": "IM",
+    "domain": "im.msfpswlai.cn",
+    "collector": "im.stats.msfpswlai.cn",
+    "enabled": true
+  },
+  {
+    "name": "Myapp",
+    "domain": "myapp.msfpswlai.cn",
+    "collector": "myapp.stats.msfpswlai.cn",
+    "enabled": true
+  },
+  {
+    "name": "Niewu",
+    "domain": "niewu.msfpswlai.cn",
+    "collector": "niewu.stats.msfpswlai.cn",
+    "enabled": true
+  },
+  {
+    "name": "Nowashhead",
+    "domain": "nowashhead.msfpswlai.cn",
+    "collector": "nowashhead.stats.msfpswlai.cn",
+    "enabled": true
+  },
+  {
+    "name": "SBTI",
+    "domain": "sbti.msfpswlai.cn",
+    "collector": "sbti.stats.msfpswlai.cn",
+    "enabled": true
+  },
+  {
+    "name": "SBTI Head",
+    "domain": "sbti.head.msfpswlai.cn",
+    "collector": "sbtihead.stats.msfpswlai.cn",
+    "enabled": true
+  },
+  {
+    "name": "SGXX",
+    "domain": "sgxx.msfpswlai.cn",
+    "collector": "sgxx.stats.msfpswlai.cn",
+    "enabled": true
+  },
+  {
+    "name": "Word Ice Breaker",
+    "domain": "word.ice.breaker.msfpswlai.cn",
+    "collector": "word.stats.msfpswlai.cn",
+    "enabled": true
+  },
+  {
+    "name": "ZHIY",
+    "domain": "zhiy.msfpswlai.cn",
+    "collector": "zhiy.stats.msfpswlai.cn",
+    "enabled": true
+  },
+  {
+    "name": "坐标转换",
+    "domain": "zuobiao.convert.msfpswlai.cn",
+    "collector": "zuobiao.stats.msfpswlai.cn",
+    "enabled": true
+  },
+  { "name": "Clash 管理", "domain": "clash.msfpswlai.cn", "enabled": false },
+  {
+    "name": "OpenClaw 管理",
+    "domain": "openclaw.msfpswlai.cn",
+    "enabled": false
+  },
+  { "name": "RustDesk", "domain": "rustdesk.msfpswlai.cn", "enabled": false },
+  {
+    "name": "Supabase API",
+    "domain": "api.supabase.msfpswlai.cn",
+    "enabled": false
+  },
+  {
+    "name": "Supabase 数据库",
+    "domain": "db.supabase.msfpswlai.cn",
+    "enabled": false
+  },
+  { "name": "WebSocket", "domain": "ws.msfpswlai.cn", "enabled": false }
+]

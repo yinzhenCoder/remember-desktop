@@ -1,0 +1,49 @@
+name: site-services
+services:
+  analytics:
+    image: ${GOATCOUNTER_IMAGE:-arp242/goatcounter:latest}
+    restart: unless-stopped
+    ports: ["127.0.0.1:18081:8080"]
+    volumes: ["analytics:/home/goatcounter/goatcounter-data"]
+    environment:
+      GOATCOUNTER_LISTEN: ":8080"
+    mem_limit: 192m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+  comments:
+    image: ${WALINE_IMAGE:-lizheming/waline:latest}
+    restart: unless-stopped
+    ports: ["127.0.0.1:18082:8360"]
+    volumes: ["comments:/app/data"]
+    environment:
+      TZ: Asia/Shanghai
+      SQLITE_PATH: /app/data
+      JWT_TOKEN: ${WALINE_JWT:?Run prepare.py first}
+      SITE_NAME: 弹幕提醒
+      SITE_URL: https://yinzhenCoder.github.io/remember-desktop/
+      SERVER_URL: https://comments.msfpswlai.cn
+      SECURE_DOMAINS: comments.msfpswlai.cn,yinzhencoder.github.io
+      AUTHOR_EMAIL: ${AUTHOR_EMAIL:?Run prepare.py first}
+      COMMENT_AUDIT: "false"
+      IPQPS: "60"
+      AKISMET_KEY: "false"
+      DISABLE_REGION: "true"
+      DISABLE_USERAGENT: "true"
+      DISABLE_AUTHOR_NOTIFY: "false"
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_SECURE: ${SMTP_SECURE:-true}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SENDER_EMAIL: ${SMTP_USER:-}
+      SENDER_NAME: 网站留言通知
+    mem_limit: 256m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+volumes:
+  analytics:
+  comments:

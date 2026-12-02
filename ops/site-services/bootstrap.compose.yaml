@@ -1,0 +1,6 @@
+# Use only during local admin initialization over an SSH tunnel.
+services:
+  comments:
+    environment:
+      SERVER_URL: http://localhost:18082
+      SECURE_DOMAINS: localhost,localhost:18082

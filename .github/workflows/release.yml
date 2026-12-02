@@ -33,15 +33,44 @@ jobs:
           Compress-Archive -Path dist/win-unpacked/* -DestinationPath BarrageReminder-Windows-x64.zip
           $hash = (Get-FileHash BarrageReminder-Windows-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash  BarrageReminder-Windows-x64.zip" | Set-Content SHA256SUMS.txt -Encoding ascii
+      - name: Generate server release manifest
+        env:
+          DOWNLOAD_ORIGIN: ${{ vars.DOWNLOAD_ORIGIN }}
+        run: node scripts/release-manifest.cjs BarrageReminder-Windows-x64.zip
       - uses: actions/upload-artifact@v4
         with:
           name: BarrageReminder-Windows-x64
           path: |
             BarrageReminder-Windows-x64.zip
             SHA256SUMS.txt
+            latest.json
       - name: Upload release
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
-        run: gh release create "$env:RELEASE_TAG" BarrageReminder-Windows-x64.zip SHA256SUMS.txt --title "弹幕提醒 $env:RELEASE_TAG" --notes-file RELEASE_NOTES.md
+        run: gh release create "$env:RELEASE_TAG" BarrageReminder-Windows-x64.zip SHA256SUMS.txt latest.json --title "弹幕提醒 $env:RELEASE_TAG" --notes-file RELEASE_NOTES.md
+  publish-downloads:
+    needs: windows
+    if: startsWith(github.ref, 'refs/tags/') && vars.DOWNLOAD_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: remember-desktop-server-downloads
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: BarrageReminder-Windows-x64
+          path: dist
+      - name: Upload and activate verified download
+        env:
+          DOWNLOAD_SSH_KEY: ${{ secrets.DOWNLOAD_SSH_KEY }}
+          DOWNLOAD_KNOWN_HOSTS: ${{ secrets.DOWNLOAD_KNOWN_HOSTS }}
+          DOWNLOAD_SSH_HOST: ${{ vars.DOWNLOAD_SSH_HOST }}
+          DOWNLOAD_SSH_USER: ${{ vars.DOWNLOAD_SSH_USER }}
+          DOWNLOAD_SSH_PORT: ${{ vars.DOWNLOAD_SSH_PORT }}
+          DOWNLOAD_ORIGIN: ${{ vars.DOWNLOAD_ORIGIN }}
+        run: bash scripts/upload-downloads.sh remember-desktop "${GITHUB_REF_NAME#v}" dist/BarrageReminder-Windows-x64.zip dist/latest.json

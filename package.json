@@ -1,7 +1,7 @@
 {
   "name": "remember-desktop",
   "productName": "弹幕提醒",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "用桌面弹幕提醒你喝水、起身活动和上下班打卡。",
   "author": "yinzhenCoder",
   "main": "src/main.cjs",
@@ -47,6 +47,7 @@
   },
   "license": "MIT",
   "devDependencies": {
+    "@waline/client": "^3.16.3",
     "7zip-bin": "^5.2.0",
     "electron": "^45.1.0",
     "electron-builder": "^26.18.0",
@@ -60,11 +61,17 @@
     "type": "git",
     "url": "https://github.com/yinzhenCoder/remember-desktop.git"
   },
-  "homepage": "https://yinzhenCoder.github.io/remember-desktop/",
+  "homepage": "https://msfpswlai.cn/remember-desktop/",
   "engines": {
     "node": ">=24"
   },
   "overrides": {
-    "vite": "6.4.4"
+    "vite": "6.4.4",
+    "app-builder-lib": {
+      "tar": "8.0.2",
+      "node-gyp": {
+        "tar": "7.5.24"
+      }
+    }
   }
 }

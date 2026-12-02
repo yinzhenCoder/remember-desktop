@@ -1,5 +1,7 @@
 # 开始使用
 
+[下载 Windows x64 便携版](https://downloads.msfpswlai.cn/remember-desktop/latest/BarrageReminder-Windows-x64.zip) · [下载中心](https://msfpswlai.cn/downloads/)
+
 便携版解压后运行 `弹幕提醒.exe`，保留同目录全部文件。源码运行执行 `npm ci`、`npm start`。
 
 ## 首次设置
