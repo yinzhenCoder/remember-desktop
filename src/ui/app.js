@@ -283,6 +283,18 @@ function updateSpread() {
   );
 }
 $("barrage-spread").oninput = updateSpread;
+$("check-update").onclick = ({ currentTarget: button }) =>
+  action(async () => {
+    button.disabled = true;
+    button.textContent = "正在检查更新…";
+    try {
+      const message = await call(remember.checkUpdate());
+      if (message) toast(message);
+    } finally {
+      button.disabled = false;
+      button.textContent = "检查更新";
+    }
+  });
 $("preview-barrage").onclick = () =>
   action(async () => {
     await call(

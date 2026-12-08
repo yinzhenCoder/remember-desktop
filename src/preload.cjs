@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld("remember", {
   closePin: () => ipcRenderer.invoke("close-pin"),
   export: (format, from, to) => ipcRenderer.invoke("export", format, from, to),
   dataFolder: () => ipcRenderer.invoke("data-folder"),
+  checkUpdate: () => ipcRenderer.invoke("check-update"),
   onState: (fn) => {
     const h = (_, value) => fn(value);
     ipcRenderer.on("state-changed", h);

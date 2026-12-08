@@ -14,6 +14,7 @@ const {
 const path = require("node:path");
 const fs = require("node:fs");
 const { Store } = require("./store.cjs");
+const { checkUpdate, downloadUpdate } = require("./updates.cjs");
 const {
   dayKey,
   validateConfig,
@@ -500,6 +501,28 @@ async function initialize() {
     const error = await shell.openPath(store.directory);
     if (error) throw Error(error);
     return true;
+  });
+  listen("check-update", async () => {
+    const release = await checkUpdate(app.getVersion());
+    if (!release) return "当前已是最新版本。";
+    const { response } = await dialog.showMessageBox(mainWindow, {
+      type: "info",
+      title: "弹幕提醒更新",
+      message: `发现弹幕提醒 ${release.version}`,
+      detail: "从下载中心保存 Windows x64 便携包，解压后启动新版。",
+      buttons: ["下载新版", "稍后"],
+      defaultId: 0,
+      cancelId: 1,
+    });
+    if (response !== 0) return null;
+    const { canceled, filePath } = await dialog.showSaveDialog(mainWindow, {
+      title: "保存更新包",
+      defaultPath: path.join(app.getPath("downloads"), release.filename),
+      filters: [{ name: "ZIP", extensions: ["zip"] }],
+    });
+    if (canceled || !filePath) return null;
+    await downloadUpdate(release, filePath);
+    return "已下载并校验更新包。解压后可启动新版。";
   });
   listen("export", async (format, from, to) => {
     if (!["json", "csv"].includes(format)) throw Error("导出格式无效。");
