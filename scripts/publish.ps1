@@ -19,7 +19,8 @@ if ($LASTEXITCODE -eq 0) {
 }
 if ($LASTEXITCODE -ne 0) { throw 'Source was pushed, but enabling GitHub Pages failed.' }
 $description = (Get-Content -LiteralPath package.json -Raw -Encoding utf8 | ConvertFrom-Json).description
-gh repo edit $Repository --enable-wiki --description $description --homepage 'https://yinzhenCoder.github.io/remember-desktop/'
+$homepage = (Get-Content -LiteralPath package.json -Raw -Encoding utf8 | ConvertFrom-Json).homepage
+gh repo edit $Repository --enable-wiki --description $description --homepage $homepage
 if ($LASTEXITCODE -ne 0) { throw 'Could not enable the Wiki.' }
 
 $wikiUrl = "https://github.com/$Repository.wiki.git"
@@ -46,4 +47,4 @@ if ($LASTEXITCODE -eq 0) {
 gh workflow run docs.yml --ref main --repo $Repository
 if ($LASTEXITCODE -ne 0) { Write-Warning 'If documentation is not already building, run the Documentation workflow from the Actions tab.' }
 Write-Output "Repository: https://github.com/$Repository"
-Write-Output 'Documentation: https://yinzhenCoder.github.io/remember-desktop/'
+Write-Output "Documentation: $homepage"

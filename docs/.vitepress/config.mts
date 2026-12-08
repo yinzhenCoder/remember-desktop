@@ -1,20 +1,76 @@
-import { defineConfig } from "vitepress";
+import { defineConfig, type HeadConfig } from "vitepress";
+
+const base = process.env.DOCS_BASE_PATH || "/";
+if (!["/", "/remember-desktop/"].includes(base))
+  throw new Error("DOCS_BASE_PATH 仅支持 / 或 /remember-desktop/。");
+
+const websiteId = (
+  process.env.UMAMI_WEBSITE_ID ?? "45fe4039-8ca9-40b0-8909-492e6173d956"
+).trim();
+const analytics = new URL(
+  process.env.UMAMI_ORIGIN || "https://analytics.msfpswlai.cn",
+);
+if (
+  analytics.protocol !== "https:" ||
+  analytics.username ||
+  analytics.password ||
+  analytics.pathname !== "/" ||
+  analytics.search ||
+  analytics.hash
+)
+  throw new Error("UMAMI_ORIGIN 必须是无路径和凭据的 HTTPS 域名。");
+if (
+  websiteId &&
+  !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+    websiteId,
+  )
+)
+  throw new Error("UMAMI_WEBSITE_ID 必须是弹幕提醒站点的有效 UUID。");
+if (process.env.DOCS_REQUIRE_ANALYTICS === "1" && (!websiteId || base !== "/"))
+  throw new Error(
+    "生产站构建必须使用根路径，并配置弹幕提醒独立的 UMAMI_WEBSITE_ID。",
+  );
+
+const head: HeadConfig[] = [
+  ["link", { rel: "icon", type: "image/svg+xml", href: `${base}logo.svg` }],
+];
+if (websiteId)
+  head.push([
+    "script",
+    {
+      id: "umami-analytics",
+      defer: "",
+      src: `${analytics.origin}/script.js`,
+      "data-website-id": websiteId,
+      "data-domains": "dmtx.msfpswlai.cn",
+      "data-exclude-search": "true",
+      "data-exclude-hash": "true",
+    },
+    "",
+  ]);
+
 export default defineConfig({
   lang: "zh-CN",
   title: "弹幕提醒",
   description: "用桌面弹幕提醒你喝水、起身活动和上下班打卡。",
-  base: "/remember-desktop/",
+  base,
   lastUpdated: true,
-  head: [
-    [
-      "link",
-      {
-        rel: "icon",
-        type: "image/svg+xml",
-        href: "/remember-desktop/logo.svg",
-      },
-    ],
-  ],
+  head,
+  transformHead({ pageData }) {
+    if (pageData.relativePath === "404.md") return [];
+    const page = pageData.relativePath
+      .replace(/\.md$/, ".html")
+      .replace(/(^|\/)index\.html$/, "$1");
+    return [
+      [
+        "link",
+        {
+          rel: "canonical",
+          href: new URL(page, "https://dmtx.msfpswlai.cn/").href,
+        },
+      ],
+    ];
+  },
   themeConfig: {
     logo: "/logo.svg",
     sidebarMenuLabel: "目录",

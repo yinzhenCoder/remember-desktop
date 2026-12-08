@@ -14,6 +14,7 @@
     "build:portable": "electron-builder --win --x64 --dir",
     "docs:dev": "vitepress docs",
     "docs:build": "vitepress build docs",
+    "docs:build:server": "node scripts/build-docs-server.mjs",
     "docs:preview": "vitepress preview docs",
     "wiki:generate": "node scripts/generate-wiki.mjs",
     "format": "prettier --write src test docs scripts .github *.md *.json",
@@ -61,7 +62,7 @@
     "type": "git",
     "url": "https://github.com/yinzhenCoder/remember-desktop.git"
   },
-  "homepage": "https://msfpswlai.cn/remember-desktop/",
+  "homepage": "https://dmtx.msfpswlai.cn/",
   "engines": {
     "node": ">=24"
   },

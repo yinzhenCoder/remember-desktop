@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
-      VITE_STATS_ORIGIN: ${{ vars.VITE_STATS_ORIGIN }}
+      DOCS_BASE_PATH: "/remember-desktop/"
       VITE_COMMENTS_ORIGIN: ${{ vars.VITE_COMMENTS_ORIGIN }}
       VITE_DOWNLOAD_ORIGIN: ${{ vars.VITE_DOWNLOAD_ORIGIN }}
     steps:

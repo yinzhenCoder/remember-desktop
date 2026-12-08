@@ -2,6 +2,8 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
+const base = process.env.DOCS_BASE_PATH || "/";
+const siteUrl = `https://barrage.local${base}`;
 const output = path.resolve(".cache/site-qa");
 fs.mkdirSync(output, { recursive: true });
 
@@ -18,9 +20,12 @@ async function serveBuild(context) {
     ".woff2": "font/woff2",
   };
   await context.route("https://barrage.local/**", async (route) => {
-    let relative = decodeURIComponent(
+    const pathname = decodeURIComponent(
       new URL(route.request().url()).pathname,
-    ).replace(/^\/remember-desktop\/?/, "");
+    );
+    if (!pathname.startsWith(base))
+      return route.fulfill({ status: 404, body: "Wrong base" });
+    const relative = pathname.slice(base.length);
     let file = path.resolve(root, relative || "index.html");
     if (file !== root && !file.startsWith(root + path.sep))
       return route.fulfill({ status: 403, body: "Forbidden" });
@@ -48,7 +53,7 @@ async function serveBuild(context) {
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto("https://barrage.local/remember-desktop/");
+    await page.goto(siteUrl);
     await page.locator(".entry-screen").waitFor();
     const start = Date.now();
     await page.waitForTimeout(600);
@@ -89,7 +94,7 @@ async function serveBuild(context) {
     });
     await serveBuild(mobileContext);
     const mobile = await mobileContext.newPage();
-    await mobile.goto("https://barrage.local/remember-desktop/");
+    await mobile.goto(siteUrl);
     await mobile.locator(".site-hero").waitFor();
     assert.equal(await mobile.locator(".entry-screen").count(), 0);
     const fits = await mobile.evaluate(
@@ -107,7 +112,7 @@ async function serveBuild(context) {
     });
     await serveBuild(darkContext);
     const night = await darkContext.newPage();
-    await night.goto("https://barrage.local/remember-desktop/");
+    await night.goto(siteUrl);
     await night.locator(".entry-screen").waitFor();
     assert(
       await night

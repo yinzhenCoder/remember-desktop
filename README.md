@@ -2,7 +2,7 @@
 
 用桌面弹幕提醒你喝水、起身活动和上下班打卡。
 
-[文档站](https://msfpswlai.cn/remember-desktop/) · [Wiki 源文件](wiki/Home.md) · [问题反馈](https://github.com/yinzhenCoder/remember-desktop/issues)
+[文档站](https://dmtx.msfpswlai.cn/) · [Wiki 源文件](wiki/Home.md) · [问题反馈](https://github.com/yinzhenCoder/remember-desktop/issues)
 
 Logo 源文件为 [assets/logo.svg](assets/logo.svg)，软件使用由同一矢量图导出的 PNG 和 ICO。
 
@@ -64,6 +64,8 @@ npm run wiki:generate
 ```
 
 VitePress 文档在 `docs/`，同一份内容生成 Wiki 到 `wiki/`。主分支推送后部署 Pages，首次设置见 [发布说明](docs/development/publishing.md)。
+
+自有域名部署使用 `npm run docs:build:server`，已配置弹幕提醒的独立 Umami ID；显式覆盖为空或无效值时构建失败。使用现有自建 Umami 查看每日访客、页面和下载点击；GitHub Pages 保留 `/remember-desktop/` 作为备份，不计入生产站统计。详见发布说明。
 
 ## 数据与范围
 

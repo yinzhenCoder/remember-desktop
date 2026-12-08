@@ -19,6 +19,9 @@ function replay() {
         <div class="hero-actions">
           <a
             class="site-button"
+            data-umami-event="download-windows"
+            data-umami-event-product="remember-desktop"
+            data-umami-event-platform="windows-x64"
             :href="`${downloadOrigin}/remember-desktop/latest/BarrageReminder-Windows-x64.zip`"
             >下载 Windows 版 <span>↓</span></a
           >

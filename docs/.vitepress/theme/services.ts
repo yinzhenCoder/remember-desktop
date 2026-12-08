@@ -13,7 +13,6 @@ function serviceOrigin(value: string | undefined) {
   return url.origin;
 }
 
-export const statsOrigin = serviceOrigin(import.meta.env.VITE_STATS_ORIGIN);
 // Keep the pending integration offline until the upstream preview sanitizer is fixed.
 if (import.meta.env.VITE_COMMENTS_ORIGIN)
   throw new Error(

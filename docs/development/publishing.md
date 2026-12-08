@@ -4,7 +4,28 @@
 
 ## 文档站
 
-仓库 Settings → Pages 的 Source 选择 GitHub Actions。推送 main 后由 docs.yml 构建和部署，项目基路径是 `/remember-desktop/`。
+正式文档站为 [dmtx.msfpswlai.cn](https://dmtx.msfpswlai.cn/)，部署在域名根路径。安装包继续由 `downloads.msfpswlai.cn` 提供。
+
+服务器使用 Node 24，在完整源码目录执行：
+
+```sh
+ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci
+npm run docs:build:server
+```
+
+输出为 `docs/.vitepress/dist/`，仅发布静态产物。该生产构建命令强制根路径并校验统计 ID；已配置维护者提供的公开 ID，显式覆盖为空或无效值会报错。管理员令牌和密码不写入构建变量。
+
+### 流量统计
+
+复用自建 Umami `https://analytics.msfpswlai.cn`。维护者提供的弹幕提醒独立 Website ID 为 `45fe4039-8ca9-40b0-8909-492e6173d956`，已作为构建默认值；可通过 `UMAMI_WEBSITE_ID` 覆盖。该 ID 是公开配置，可以出现在 HTML 中，不能复用主站的 ID。部署时核对后台该网站的域名为 `dmtx.msfpswlai.cn`，自定义采集域名使用 `UMAMI_ORIGIN`，只接受 HTTPS 域名。
+
+脚本仅在 `dmtx.msfpswlai.cn` 运行，记录首次页面和单页导航；查询参数、锚点排除在页面统计之外。首页下载按钮记录 `download-windows` 点击事件。每日访客、浏览量、页面和来源在该网站的私有统计后台查看，时区使用 Asia/Shanghai。下载点击不等于完成下载，实际传输流量需结合下载站的 Nginx 日志。
+
+上线后必须在真实浏览器核对：脚本返回 200、`/api/send` 请求成功、后台出现该站实时访问、内页切换计数且锚点不重复计数、下载事件出现。脚本被拦截时页面和下载仍应可用。不要仅凭 script.js 返回 200 就标记统计验收通过。
+
+### GitHub Pages 备份
+
+仓库 Settings → Pages 的 Source 选择 GitHub Actions。推送 main 后由 docs.yml 使用 `DOCS_BASE_PATH=/remember-desktop/` 构建备份。默认根路径构建与备份产物不得互相覆盖；图标、图片和内部链接会根据基路径生成。所有页面的 canonical 指向正式域名。
 
 ## Windows 发布
 

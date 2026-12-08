@@ -1,5 +1,7 @@
 # 轻量统计与公开留言板
 
+这是此前 GoatCounter / Waline 的部署准备方案。弹幕提醒独立域名现改为复用已有 Umami，接入方式见 [发布与部署](../../docs/development/publishing.md)。本次域名部署不运行以下初始化步骤，也不启用 Waline。
+
 适用 Ubuntu 22.04、已安装 Docker Compose 和宿主机 Nginx。使用 GoatCounter + SQLite、Waline + SQLite，不新增 PostgreSQL，也不使用已有业务数据库。统计后台是私有的；网站只展示可选的累计访问计数。
 
 此目录是部署准备文件，不代表已上线。`prepare.py` 只生成文件，不安装软件、不启动容器、不修改现有 Nginx。两个容器内存上限合计448 MiB；这不是实测占用或可用性保证。当前主机可用内存约794 MiB，部署后必须观察 `docker stats --no-stream` 和 `free -h`，若频繁重启或挤占既有业务，应停止新增服务。

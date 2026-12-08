@@ -24,4 +24,4 @@
 
 当前程序未做代码签名。自动测试与构建不替代不同 Windows 版本、缩放和多显示器环境的实际验证。
 
-[使用文档](https://msfpswlai.cn/remember-desktop/) · [下载中心](https://msfpswlai.cn/downloads/) · [留言反馈](https://msfpswlai.cn/#guestbook)
+[使用文档](https://dmtx.msfpswlai.cn/) · [下载中心](https://msfpswlai.cn/downloads/) · [留言反馈](https://msfpswlai.cn/#guestbook)
